@@ -95,7 +95,7 @@
   </main>
   <footer class="wrap">THANKS FOR PLAYING · GAME ON!</footer>
   <script>
-    document.querySelector('.btn-primary[href="#rsvp"]').addEventListener('click', () => {
+    const launchConfetti = () => {
       for (let i = 0; i < 55; i++) {
         const bit = document.createElement('i'); bit.className = 'confetti';
         bit.style.left = Math.random() * 100 + 'vw';
@@ -103,7 +103,11 @@
         bit.style.animationDelay = Math.random() * .7 + 's'; document.body.appendChild(bit);
         setTimeout(() => bit.remove(), 3300);
       }
-    });
+    };
+
+    document.querySelector('.btn-primary[href="#rsvp"]').addEventListener('click', launchConfetti);
+    launchConfetti();
+    window.setInterval(launchConfetti, 10000);
   </script>
 </body>
 </html>
